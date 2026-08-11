@@ -1,0 +1,55 @@
+<div class="container">
+    <h1>ACME Employee Salary Management</h1>
+    <p>HR Manager dashboard</p>
+    <div class="grid">
+        <div class="card">Employees with salary<div class="stat">{{summary.employeesWithSalary}}</div>
+        </div>
+        <div class="card">Total payroll<div class="stat">{{summary.totalPayroll|number:'1.0-2'}}</div>
+        </div>
+        <div class="card">Average salary<div class="stat">{{summary.averageSalary|number:'1.0-2'}}</div>
+        </div>
+    </div>
+    <div class="card">
+        <h2>Employees</h2>
+        <div class="toolbar"><input [(ngModel)]="search" (keyup.enter)="page=0;load()"
+                placeholder="Search name/email"><button (click)="page=0;load()">Search</button></div>
+        <div class="error">{{error}}</div>
+        <table>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Country</th>
+                <th>Title</th>
+                <th></th>
+            </tr>
+            <tr *ngFor="let e of employees">
+                <td>{{e.employeeCode}}</td>
+                <td>{{e.fullName}}</td>
+                <td>{{e.department}}</td>
+                <td>{{e.country}}</td>
+                <td>{{e.jobTitle}}</td>
+                <td><button (click)="select(e)">Salary</button></td>
+            </tr>
+        </table>
+        <div class="toolbar"><button (click)="prev()">Previous</button><span>{{page+1}} /
+                {{totalPages||1}}</span><button (click)="next()">Next</button></div>
+    </div>
+    <div class="card" *ngIf="selected">
+        <h2>Salary: {{selected.fullName}}</h2><input type="number" [(ngModel)]="salaryAmount"><input
+            [(ngModel)]="currency"><input type="date" [(ngModel)]="effectiveDate"><button (click)="save()">Save
+            salary</button>
+    </div>
+    <div class="card">
+        <h2>AI Salary Policy Assistant</h2><textarea rows="4" [(ngModel)]="question"
+            placeholder="How does ACME determine salary?"></textarea><button (click)="ask()">Ask AI</button>
+        <p style="white-space:pre-wrap">{{answer}}</p>
+        <div *ngFor="let s of sources">Source: {{s.title}} ({{s.score|number:'1.2-3'}})</div>
+    </div>
+    <div class="card">
+        <h2>Index policy document</h2><input [(ngModel)]="title" placeholder="Title"><textarea rows="5"
+            [(ngModel)]="content" placeholder="Approved policy text"></textarea><button (click)="add()">Index
+            document</button>
+        <p>{{message}}</p>
+    </div>
+</div>

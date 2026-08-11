@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE IF NOT EXISTS employees (id BIGSERIAL PRIMARY KEY, employee_code VARCHAR(30) UNIQUE NOT NULL, full_name VARCHAR(150) NOT NULL, email VARCHAR(180) UNIQUE NOT NULL, department VARCHAR(100) NOT NULL, country VARCHAR(80) NOT NULL, job_title VARCHAR(120) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS salaries (id BIGSERIAL PRIMARY KEY, employee_id BIGINT UNIQUE NOT NULL REFERENCES employees(id) ON DELETE CASCADE, amount NUMERIC(15,2) NOT NULL CHECK(amount>=0), currency VARCHAR(10) NOT NULL, effective_date DATE NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS ai_documents (id BIGSERIAL PRIMARY KEY,title VARCHAR(255) NOT NULL,content TEXT NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS document_chunks (id BIGSERIAL PRIMARY KEY,document_id BIGINT NOT NULL REFERENCES ai_documents(id) ON DELETE CASCADE,chunk_index INT NOT NULL,content TEXT NOT NULL,embedding vector(1536),created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(document_id,chunk_index));
+CREATE INDEX IF NOT EXISTS idx_employee_name ON employees(lower(full_name));
+CREATE INDEX IF NOT EXISTS idx_employee_department ON employees(department);
+CREATE INDEX IF NOT EXISTS idx_employee_country ON employees(country);
+CREATE INDEX IF NOT EXISTS idx_salary_employee ON salaries(employee_id);
+CREATE INDEX IF NOT EXISTS idx_chunks_embedding ON document_chunks USING hnsw (embedding vector_cosine_ops);

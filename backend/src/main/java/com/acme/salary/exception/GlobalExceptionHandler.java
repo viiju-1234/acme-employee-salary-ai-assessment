@@ -1,0 +1,3 @@
+package com.acme.salary.exception;
+import org.springframework.http.*; import org.springframework.web.bind.annotation.*; import org.springframework.web.bind.MethodArgumentNotValidException; import java.util.*;
+@RestControllerAdvice public class GlobalExceptionHandler { @ExceptionHandler(NotFoundException.class) ResponseEntity<?> nf(NotFoundException e){return ResponseEntity.status(404).body(Map.of("error",e.getMessage()));} @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<?> val(){return ResponseEntity.badRequest().body(Map.of("error","Invalid request"));} @ExceptionHandler(IllegalStateException.class) ResponseEntity<?> state(IllegalStateException e){return ResponseEntity.status(503).body(Map.of("error",e.getMessage()));} }
